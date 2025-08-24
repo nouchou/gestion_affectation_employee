@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- Paramètres de connexion à la base de données -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/gestion_employes</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password"></property>
+
+        <!-- Dialecte SQL -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+        <!-- Afficher les requêtes SQL -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Création/mise à jour automatique du schéma -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Ajout des classes annotées -->
+        <mapping class="modele.Employe"/>
+        <mapping class="modele.Lieu"/>
+        <mapping class="modele.Affecter"/>
+        <mapping class="modele.Utilisateur"/>
+        <mapping class="modele.Role"/>
+
+    </session-factory>
+</hibernate-configuration>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<TabPane xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="controller.MainController">
+    <tabs>
+        <Tab text="Employés">
+            <content>
+                <BorderPane>
+                    <top>
+                        <VBox spacing="10">
+                            <padding>
+                                <Insets bottom="10" left="10" right="10" top="10"/>
+                            </padding>
+                            <HBox spacing="10">
+                                <TextField fx:id="txtCodeEmp" promptText="Code" prefWidth="60"/>
+                                <TextField fx:id="txtNom" promptText="Nom"/>
+                                <TextField fx:id="txtPrenom" promptText="Prénom"/>
+                                <TextField fx:id="txtPoste" promptText="Poste"/>
+                                <Button onAction="#handleSaveEmploye" text="Enregistrer"/>
+                                <Button onAction="#handleUpdateEmploye" text="Modifier"/>
+                                <Button onAction="#handleDeleteEmploye" text="Supprimer"/>
+                            </HBox>
+                            <HBox spacing="10">
+                                <TextField fx:id="txtRecherche" promptText="Rechercher par nom ou code"
+                                           prefWidth="200"/>
+                                <Button onAction="#handleSearchEmploye" text="Rechercher"/>
+                            </HBox>
+                        </VBox>
+                    </top>
+                    <center>
+                        <TableView fx:id="tableEmploye">
+                            <columns>
+                                <TableColumn fx:id="colCodeEmp" text="Code" prefWidth="60">
+                                    <cellValueFactory>
+                                        <PropertyValueFactory property="codeemp" />
+                                    </cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colNom" text="Nom" prefWidth="100">
+                                    <cellValueFactory>
+                                        <PropertyValueFactory property="nom" />
+                                    </cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colPrenom" text="Prénom" prefWidth="100">
+                                    <cellValueFactory>
+                                        <PropertyValueFactory property="prenom" />
+                                    </cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colPoste" text="Poste" prefWidth="150">
+                                    <cellValueFactory>
+                                        <PropertyValueFactory property="poste" />
+                                    </cellValueFactory>
+                                </TableColumn>
+                            </columns>
+                        </TableView>
+                    </center>
+                </BorderPane>
+            </content>
+        </Tab>
+        <Tab text="Lieux">
+            <content>
+                <BorderPane>
+                    <top>
+                        <VBox spacing="10">
+                            <padding>
+                                <Insets bottom="10" left="10" right="10" top="10"/>
+                            </padding>
+                            <HBox spacing="10">
+                                <TextField fx:id="txtCodeLieu" promptText="Code" prefWidth="60"/>
+                                <TextField fx:id="txtDesignation" promptText="Désignation"/>
+                                <TextField fx:id="txtProvince" promptText="Province"/>
+                                <Button onAction="#handleSaveLieu" text="Enregistrer"/>
+                                <Button onAction="#handleUpdateLieu" text="Modifier"/>
+                                <Button onAction="#handleDeleteLieu" text="Supprimer"/>
+                            </HBox>
+                        </VBox>
+                    </top>
+                    <center>
+                        <TableView fx:id="tableLieu">
+                            <columns>
+                                <TableColumn fx:id="colCodeLieu" text="Code" prefWidth="60">
+                                    <cellValueFactory>
+                                        <PropertyValueFactory property="codelieu" />
+                                    </cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colDesignation" text="Désignation" prefWidth="150">
+                                    <cellValueFactory>
+                                        <PropertyValueFactory property="designation" />
+                                    </cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colProvince" text="Province" prefWidth="100">
+                                    <cellValueFactory>
+                                        <PropertyValueFactory property="province" />
+                                    </cellValueFactory>
+                                </TableColumn>
+                            </columns>
+                        </TableView>
+                    </center>
+                </BorderPane>
+            </content>
+        </Tab>
+        <Tab text="Affectations">
+            <content>
+                <BorderPane>
+                    <top>
+                        <VBox spacing="10">
+                            <padding>
+                                <Insets bottom="10" left="10" right="10" top="10"/>
+                            </padding>
+                            <HBox spacing="10">
+                                <ComboBox fx:id="cboEmploye" promptText="Employé"/>
+                                <ComboBox fx:id="cboLieu" promptText="Lieu"/>
+                                <DatePicker fx:id="dpDate" promptText="Date"/>
+                                <Button onAction="#handleSaveAffectation" text="Affecter"/>
+                                <Button fx:id="btnDeleteAffectation" onAction="#handleDeleteAffectation"  text="Supprimer"/>
+                            </HBox>
+                        </VBox>
+                    </top>
+                    <center>
+                        <TableView fx:id="tableAffectation">
+                            <columns>
+                                <TableColumn fx:id="colAffEmploye" text="Employé" prefWidth="150">
+                                    <cellValueFactory>
+                                        <PropertyValueFactory property="employeNom" />
+                                    </cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colAffLieu" text="Lieu" prefWidth="150">
+                                    <cellValueFactory>
+                                        <PropertyValueFactory property="lieuDesignation" />
+                                    </cellValueFactory>
+                                </TableColumn>
+                                <TableColumn fx:id="colAffDate" text="Date" prefWidth="100">
+                                    <cellValueFactory>
+                                        <PropertyValueFactory property="date" />
+                                    </cellValueFactory>
+                                </TableColumn>
+                            </columns>
+                        </TableView>
+                    </center>
+                </BorderPane>
+            </content>
+        </Tab>
+    </tabs>
+</TabPane>
